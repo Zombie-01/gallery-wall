@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css?family=Raleway:100i,400");
+@media (min-width: 0px) {
+  body {
+    perspective: 250px;
+  }
+}
+@media (min-width: 700px) {
+  body {
+    perspective: 500px;
+  }
+}
+@media (min-width: 1200px) {
+  body {
+    perspective: 1000px;
+  }
+}
+@media (min-width: 1600px) {
+  body {
+    perspective: 2000px;
+  }
+}
+body {
+  background: #090909;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+.header {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  right: 0;
+  top: 0;
+  color: #ccc;
+  padding: 2em;
+  font-family: "Raleway";
+  z-index: 5;
+  font-size: 20px;
+  letter-spacing: 0.25em;
+  text-align: center;
+}
+.header h1 {
+  font-weight: 400;
+  font-size: 1em;
+  margin: 0 0 5px 0;
+  text-transform: uppercase;
+}
+.header span {
+  padding: 0.25em;
+  font-size: 0.75em;
+  font-style: italic;
+  text-transform: lowercase;
+}
+
+.social {
+  display: flex;
+  margin-top: 0.5em;
+}
+.social a {
+  position: relative;
+  width: 1.5em;
+  height: 1.5em;
+  margin: 0px 0.75em;
+}
+.social a img {
+  width: 100%;
+  height: 100%;
+}
+
+#wall {
+  position: relative;
+  transform-origin: left center;
+  transform: rotateY(45deg);
+  width: 100%;
+  height: 100%;
+  animation: 10s linear move;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  height: 250px;
+  margin-bottom: 10px;
+}
+.row img {
+  height: 100%;
+  margin: 5px;
+}
+.row .frame {
+  position: relative;
+  height: 100%;
+}
+.row .frame .reflection {
+  position: absolute;
+  height: 100%;
+  transform: rotateX(180deg) translateY(-10px);
+  opacity: 0.25;
+}
+.row .frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#090909 75%, transparent);
+  transform-origin: bottom center;
+  transform: rotateX(180deg) translateY(-20px);
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 1000;
+}
+
+.modal .modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px 10px 0 0;
+  max-width: 90%;
+  max-height: 90%;
+  transform: translateY(100%);
+  transition: transform 0.3s;
+  text-align: center;
+  position: relative;
+}
+
+.modal .modal-content img {
+  max-width: 100%;
+  max-height: 60vh;
+}
+
+.modal .modal-content .thumbnails {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.modal .modal-content .thumbnails img {
+  width: 60px;
+  height: 60px;
+  margin: 0 5px;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.modal .modal-content .thumbnails img.active {
+  border-color: blue;
+}
+
+.modal .modal-content .close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal.show .modal-content {
+  transform: translateY(0);
+}
+
+/*# sourceMappingURL=index.css.map */
